@@ -1,0 +1,113 @@
+<html>
+    <head></head>
+    <style>
+
+       
+
+
+        #root {
+            
+            font-size: 2em;
+            color: blue;
+            font-family: Arial, sans-serif;
+           text-align: center;
+            
+            height: 100vh;
+            background-color: aqua;
+        }
+        </style>
+    <body>
+
+        <!-- INI KONTEN KITA -->
+
+        <div id="root">
+            <input  type="text" placeholder="username" id="halo"/>
+            <input type="password" placeholder="password" id="input"/>
+            <button onclick="login()" id="button">Submit</button>
+            <button onclick="logOut()" id="button2">logout</button>
+            <br/>
+
+
+            <h1 id="alamak">Login sebagai Admin</h1>
+            <h1 id="password"> Login sebagai user biasa</h1>
+        </div>
+
+
+
+
+        <script type="application/javascript">
+            
+           
+let halo = document.getElementById('halo');
+let input = document.getElementById('input');
+let alamak = document.getElementById('alamak');
+let password = document.getElementById('password');
+let button = document.getElementById('button');
+let button2 = document.getElementById('button2');
+
+
+alamak.style.display = 'none';
+password.style.display = 'none';
+button2.style.display = 'none';
+
+
+
+            function login() {
+
+                 localStorage.setItem("username", input.value);
+                 halo.style.display = 'none';
+input.style.display = 'none';
+button.style.display = 'none';
+                button2.style.display = 'block';
+            
+               
+          
+
+
+            if (halo.value == "admin" && input.value == "admin123") {
+
+alert("Login Berhasil");
+alert("Selamat datang Admin");
+localStorage.setItem("role", "alamak");
+alamak.style.display = "block";
+password.style.display = "none";
+            }else {
+localStorage.setItem("role", "password");
+password.style.display = "block";
+alamak.style.display = "none";
+
+
+            }
+              }
+
+
+              if (localStorage.getItem('username')) {
+
+halo.style.display = 'none';
+input.style.display = 'none';
+button.style.display = 'none';
+button2.style.display = 'block';
+
+
+                if (localStorage.getItem('role') == 'alamak') {
+                    password.style.display = 'none';
+                    alamak.style.display = 'block';
+                    
+                } else  {
+                    alamak.style.display = 'none';
+                    password.style.display = 'block';
+                    
+                   
+                }
+              }
+
+
+              function logOut() {
+localStorage.clear();
+location.reload();
+              }
+            
+
+        </script>
+    </body>
+</html>
